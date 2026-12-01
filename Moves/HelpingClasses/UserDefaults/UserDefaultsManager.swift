@@ -217,7 +217,7 @@ class UserDefaultsManager
         set{
             UserDefault._set(value: newValue, key: .profileUser)
         } get {
-            return UserDefault._get(valueForKey: .profileUser) as? String ??  "https://app.movesapp.io/mobileapp_api/"
+            return UserDefault._get(valueForKey: .profileUser) as? String ?? AppConfig.current.apiBaseURL
         }
     }
     

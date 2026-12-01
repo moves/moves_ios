@@ -26,7 +26,7 @@ class NetworkManager {
     
     private init() {}
     
-    private let baseURL = "https://app.movesapp.io/mobileapp_api/api/"
+    private let baseURL = AppConfig.current.apiURL
     
     func get<T: Decodable>(endpoint: String, parameters: [String: Any]? = nil, completion: @escaping (Result<T, Error>) -> Void) {
         let url = baseURL + endpoint
@@ -75,7 +75,7 @@ class NetworkManager {
     func defaultHeaders() -> HTTPHeaders {
         return [
             "Content-Type": "application/json",
-            "Api-Key": "156c4675-9608-4591-b2ec-xxxxxxx",
+            "Api-Key": AppConfig.current.apiKey,
             "Auth-Token" : UserDefaultsManager.shared.authToken
         ]
     }
@@ -96,7 +96,7 @@ class LNetworkManager {
     
     private init() {}
     
-    private let baseURL = "https://app.movesapp.io/mobileapp_api/api/"
+    private let baseURL = AppConfig.current.apiURL
     
     func request<T: Decodable>(method: HTTPMethod = .post,endpoint: String, parameters: [String: Any]? = nil, completion: @escaping (Result<T, Error>) -> Void) {
         let url = baseURL + endpoint
@@ -219,7 +219,7 @@ class LNetworkManager {
     func defaultHeaders() -> HTTPHeaders {
         return [
             "Content-Type": "application/json",
-            "Api-Key": "156c4675-9608-4591-b2ec-xxxxxxx",
+            "Api-Key": AppConfig.current.apiKey,
             "Auth-Token" : UserDefaultsManager.shared.idAuthToken
         ]
     }

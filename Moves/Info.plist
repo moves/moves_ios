@@ -47,6 +47,8 @@
 	</array>
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<string>false</string>
+	<key>GoogleMapsAPIKey</key>
+	<string>$(GOOGLE_MAPS_API_KEY)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -58,6 +60,10 @@
 		<string>fbauth2</string>
 		<string>fbshareextension</string>
 	</array>
+	<key>MovesAPIBaseURL</key>
+	<string>$(MOVES_API_BASE_URL)</string>
+	<key>MovesAPIKey</key>
+	<string>$(MOVES_API_KEY)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
