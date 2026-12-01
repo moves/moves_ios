@@ -51,9 +51,30 @@ pod 'AgoraRtcEngine_iOS'
 pod 'Firebase'
 pod 'lottie-ios'
 
+  target 'MovesTests' do
+    inherit! :search_paths
+  end
+
+end
+
+# Xcode 16+/26 fixes for pods pinned in Podfile.lock. Pods/ is committed with these
+# edits applied; this re-applies them whenever `pod install` regenerates the sources.
+def patch_pod_source(path, from, to)
+  return unless File.exist?(path)
+  text = File.read(path)
+  return unless text.include?(from)
+  File.chmod(0644, path)
+  File.write(path, text.sub(from, to))
 end
 
 post_install do |installer|
+  # ZFPlayer 4.1.4: private header no longer importable from outside its module.
+  patch_pod_source('Pods/ZFPlayer/ZFPlayer/Classes/Core/ZFReachabilityManager.m',
+                   "#import <netinet6/in6.h>\n", '')
+  # SteviaLayout 5.1.2: Swift 6 compiler resolves the unqualified call to the instance method.
+  patch_pod_source('Pods/SteviaLayout/Sources/Stevia/Stevia+Center.swift',
+                   '            alignCenter(self, with: spv)', '            Stevia.alignCenter(self, with: spv)')
+
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
