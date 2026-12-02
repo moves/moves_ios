@@ -92,3 +92,15 @@ post_install do |installer|
     end
   end
 end
+
+# ZFPlayer 4.1.4's podspec excludes arm64 for the simulator (pod + app xcconfigs), but the app
+# target builds arm64, so on Apple Silicon (incl. GitHub macos-latest) ZFPlayer links as
+# x86_64 only and the app fails with undefined ZFPlayer symbols. ZFPlayer is plain ObjC
+# source and builds for arm64 fine, so drop the exclusion after CocoaPods writes the xcconfigs.
+post_integrate do |installer|
+  Dir.glob(File.join(installer.sandbox.root, 'Target Support Files', '**', '*.xcconfig')).each do |path|
+    text = File.read(path)
+    fixed = text.gsub(/^EXCLUDED_ARCHS\[sdk=iphonesimulator\*\] = arm64\n/, '')
+    File.write(path, fixed) unless fixed == text
+  end
+end
