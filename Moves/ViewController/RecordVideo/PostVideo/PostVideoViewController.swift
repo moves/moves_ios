@@ -452,7 +452,7 @@ class PostVideoViewController: UIViewController, UITextViewDelegate,URLSessionTa
         print("hashtags",hashtags)
         print("newMentions",newMentions)
         
-        let urlStr =  "https://app.movesapp.io/mobileapp_api/api/postVideo"
+        let urlStr = AppConfig.current.apiURL + "postVideo"
         guard let url = URL(string: urlStr) else {
             print("Invalid URL: \(urlStr)")
             return
@@ -516,7 +516,7 @@ class PostVideoViewController: UIViewController, UITextViewDelegate,URLSessionTa
             
             request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
             request.setValue("application/json", forHTTPHeaderField: "Accept")
-            request.setValue("156c4675-9608-4591-b2ec-xxxxxxx", forHTTPHeaderField: "Api-Key")
+            request.setValue(AppConfig.current.apiKey, forHTTPHeaderField: "Api-Key")
             request.setValue(UserDefaultsManager.shared.authToken, forHTTPHeaderField: "Auth-Token")
             
             let sessionConfig = URLSessionConfiguration.default
@@ -597,7 +597,7 @@ class PostVideoViewController: UIViewController, UITextViewDelegate,URLSessionTa
         print("hashtags",hashtags)
         print("newMentions",newMentions)
         
-        let urlStr = "https://app.movesapp.io/mobileapp_api/api/editVideo"
+        let urlStr = AppConfig.current.apiURL + "editVideo"
         guard let url = URL(string: urlStr) else {
             print("Invalid URL: \(urlStr)")
             return
@@ -652,7 +652,7 @@ class PostVideoViewController: UIViewController, UITextViewDelegate,URLSessionTa
         // Set headers
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue("156c4675-9608-4591-b2ec-xxxxxxx", forHTTPHeaderField: "Api-Key")
+        request.setValue(AppConfig.current.apiKey, forHTTPHeaderField: "Api-Key")
         request.setValue(UserDefaultsManager.shared.authToken, forHTTPHeaderField: "Auth-Token")
         
         let sessionConfig = URLSessionConfiguration.default

@@ -15,7 +15,7 @@ class GeocodingService {
     
     static let shared = GeocodingService()
     
-    public let googleMapsAPIKey = "AIzaSyAtAGvcUDb0vNc8msxJRGOk34sEx-zyWPo"
+    public let googleMapsAPIKey = AppConfig.current.googleMapsAPIKey
     
     func getPlaceId(for location: CLLocationCoordinate2D, completion: @escaping (Result<String, Error>) -> Void) {
         let latlng = "\(location.latitude),\(location.longitude)"

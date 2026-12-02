@@ -485,7 +485,7 @@ class Utility {
         let matches = detector.matches(in: input, options: [], range: NSRange(location: 0, length: input.utf16.count))
         
         if matches.isEmpty{
-            return "https://app.movesapp.io/mobileapp_api/api/" + ipString
+            return AppConfig.current.apiURL + ipString
         }else{
             
             var urlString = ""

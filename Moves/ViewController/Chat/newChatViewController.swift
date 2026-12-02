@@ -347,11 +347,11 @@ class newChatViewController: UIViewController, UIImagePickerControllerDelegate, 
         print("Message text: \(messageText)")
         
         if receiver_profile_url == ""{
-            receiver_profile_url = "https://app.movesapp.io/mobileapp_api/"
+            receiver_profile_url = AppConfig.current.apiBaseURL
         }
         
         if profile_url == ""{
-            profile_url = "https://app.movesapp.io/mobileapp_api/"
+            profile_url = AppConfig.current.apiBaseURL
         }
         
         // Send the message

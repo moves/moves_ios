@@ -197,7 +197,7 @@ extension ProductEndPoint: EndPointType {
     }
     
     var baseURL: String {
-        return "https://app.movesapp.io/mobileapp_api/api/"
+        return AppConfig.current.apiURL
     }
     
     var url: URL? {

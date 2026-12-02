@@ -1,0 +1,16 @@
+// Shared settings for every build configuration of the Moves app target.
+// Per-configuration values live in Debug.xcconfig / Release.xcconfig.
+//
+// Note: "//" starts a comment in xcconfig files, so URLs are written as
+// https:/$()/host — the empty $() stops the second slash from being parsed as a comment.
+
+// Values exposed to the app via Info.plist (read them through AppConfig.swift).
+MOVES_API_BASE_URL = $(MOVES_API_SCHEME):/$()/$(MOVES_API_HOST)$(MOVES_API_PATH)
+MOVES_API_SCHEME = https
+MOVES_API_PATH = /mobileapp_api/
+
+// Secrets are NOT committed. Copy Config/Secrets.example.xcconfig to
+// Config/Secrets.xcconfig (gitignored) and fill in real values. CI builds without it.
+MOVES_API_KEY =
+GOOGLE_MAPS_API_KEY =
+#include? "Secrets.xcconfig"

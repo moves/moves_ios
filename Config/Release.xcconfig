@@ -1,0 +1,6 @@
+// Release configuration for the Moves app target.
+// CocoaPods' generated settings must come first; keep this include.
+#include "../Pods/Target Support Files/Pods-Moves/Pods-Moves.release.xcconfig"
+#include "Shared.xcconfig"
+
+MOVES_API_HOST = app.movesapp.io

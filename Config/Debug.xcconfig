@@ -1,0 +1,7 @@
+// Debug configuration for the Moves app target.
+// CocoaPods' generated settings must come first; keep this include.
+#include "../Pods/Target Support Files/Pods-Moves/Pods-Moves.debug.xcconfig"
+#include "Shared.xcconfig"
+
+// TODO: point Debug at a staging API once one exists. Today there is only production.
+MOVES_API_HOST = app.movesapp.io

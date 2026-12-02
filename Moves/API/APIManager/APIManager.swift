@@ -77,7 +77,7 @@ final class APIManager {
         print("UserDefaultsManager.shared.authToken",UserDefaultsManager.shared.authToken)
         return [
             "Content-Type": "application/json",
-            "Api-Key"     : "156c4675-9608-4591-b2ec-xxxxxxx",
+            "Api-Key"     : AppConfig.current.apiKey,
             "Auth-Token" : UserDefaultsManager.shared.authToken
         ]
     }
